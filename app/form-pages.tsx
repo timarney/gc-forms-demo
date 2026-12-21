@@ -1,8 +1,10 @@
 "use client";
 
 import {
+  Alert,
   BackButtonGroup,
   Button,
+  ErrorListItem,
   FlowFormRenderer,
   FlowReviewPage,
   NextButtonGroup,
@@ -32,14 +34,17 @@ export function FormPages({
     currentGroup, getGroupTitle, groups, handleNextAction, hasNextAction, setGroup, visibleElementIds,
   } = useFormFlow();
   const { values, errors } = adapter;
-  const currentErrors = formRecord.form.elements.filter(
-    (element) =>
+  const currentErrors = formRecord.form.layout.flatMap((id) => {
+    const element = formRecord.form.elements.find((item) => item.id === id);
+    return element &&
       getErrorMessages(errors[element.id]).length > 0 &&
       (currentGroup === ReservedGroupIds.REVIEW || !visibleElementIds || visibleElementIds.has(String(element.id))) &&
       (!Object.keys(groups).length ||
         currentGroup === ReservedGroupIds.REVIEW ||
-        (currentGroup && groups[currentGroup]?.elements.includes(String(element.id)))),
-  );
+        (currentGroup && groups[currentGroup]?.elements.includes(String(element.id))))
+      ? [element]
+      : [];
+  });
 
   function validateCurrentGroup() {
     if (!currentGroup) {
@@ -100,21 +105,23 @@ export function FormPages({
   return (
     <form noValidate onKeyDown={handleKeyDown} onSubmit={handleFormSubmit}>
       {currentErrors.length > 0 && (
-        <div role="alert" tabIndex={-1} id="form-errors">
-          <h3>There is a problem</h3>
-          <ul>
+        <Alert
+          type="ERROR"
+          validation
+          tabIndex={-1}
+          id="form-errors"
+          heading={formI18n.t("input-validation.heading", { ns: "common" })}
+        >
+          <ol>
             {currentErrors.map((element) => (
-              <li key={element.id}>
-                <a
-                  href={`#${element.id}${element.type === "radio" || element.type === "starRating" ? ".0" : ""}`}
-                >
-                  {element.properties.titleEn}:{" "}
-                  {getErrorMessages(errors[element.id]).join("; ")}
-                </a>
-              </li>
+              <ErrorListItem
+                key={element.id}
+                errorKey={String(element.id)}
+                value={`${element.properties.titleEn}: ${getErrorMessages(errors[element.id]).join("; ")}`}
+              />
             ))}
-          </ul>
-        </div>
+          </ol>
+        </Alert>
       )}
       {currentGroup === ReservedGroupIds.REVIEW ? (
         <FlowReviewPage

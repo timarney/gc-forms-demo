@@ -359,6 +359,10 @@
   list-style-type: circle;
 }
 
+.gcds-page p.gc-error-message {
+  margin-block-end: var(--gcds-spacing-100);
+}
+
 @layer base {
   *,
   ::after,

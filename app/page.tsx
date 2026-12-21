@@ -15,8 +15,8 @@ export default function Home() {
             This is an example form. Do not enter personal or protected information;
             responses are not sent anywhere.
           </p>
-          <ExampleForm formRecord={formRecord} />
         </div>
+        <ExampleForm formRecord={formRecord} />
       </div>
     </main>
   );

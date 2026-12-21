@@ -21,6 +21,7 @@ void formI18n.init({
         ...formComponentResources.en.common,
         "input-validation": {
           ...formComponentResources.en.common["input-validation"],
+          heading: "Please correct the errors on the page",
           required: "Enter a response.",
           email: "Enter a valid email address.",
           "too-many-characters": "The response is too long.",
