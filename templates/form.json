@@ -11,8 +11,8 @@
       "titleEn": "Start page",
       "titleFr": "Page de départ",
       "autoFlow": true,
-      "elements": ["1", "2", "3", "4", "5"],
-      "nextAction": "8ec8574f-ad57-4e2a-98a7-a85193f49440"
+      "elements": ["1", "2", "4", "5", "6", "7"],
+      "nextAction": "52ab4ca4-507a-4897-8ce7-7804ca10f84c"
     },
     "review": {
       "name": "Review",
@@ -21,49 +21,34 @@
       "elements": [],
       "nextAction": "end"
     },
-    "8ec8574f-ad57-4e2a-98a7-a85193f49440": {
+    "52ab4ca4-507a-4897-8ce7-7804ca10f84c": {
       "name": "Supporting files",
       "titleEn": "Supporting files",
       "titleFr": "Supporting files",
       "autoFlow": true,
-      "elements": ["6"],
-      "nextAction": "d2a81032-a889-4ca6-9a49-10f27deb0307"
+      "elements": ["9"],
+      "nextAction": "730d1a84-e207-4337-846e-f53a311cd174"
     },
-    "d2a81032-a889-4ca6-9a49-10f27deb0307": {
-      "name": "Rating",
-      "titleEn": "How would you rate this form?",
-      "titleFr": "How would you rate this form?",
+    "730d1a84-e207-4337-846e-f53a311cd174": {
+      "name": "Anything else we can help with?",
+      "titleEn": "Anything else we can help with?",
+      "titleFr": "Anything else we can help with?",
       "autoFlow": true,
-      "elements": ["7"],
+      "elements": ["8"],
       "nextAction": "review"
     }
   },
-  "layout": [1, 2, 3, 4, 5, 6, 7],
-  "titleEn": "Support form",
-  "titleFr": "Support form",
+  "layout": [1, 2, 4, 5, 6, 7, 9, 8],
+  "titleEn": "Get support",
+  "titleFr": "Get support",
   "elements": [
     {
-      "id": 7,
-      "type": "starRating",
-      "uuid": "1af8cd09-a395-4928-af62-ffafd3cd1a05",
-      "properties": {
-        "tags": [],
-        "titleEn": "Rating",
-        "titleFr": "Rating",
-        "questionId": "",
-        "validation": { "required": false },
-        "descriptionEn": "",
-        "descriptionFr": "",
-        "numberOfStars": 4
-      }
-    },
-    {
-      "id": 6,
+      "id": 9,
       "type": "dynamicRow",
-      "uuid": "7572c15a-7104-41fc-88cd-0c73093e4747",
+      "uuid": "5ed6b7ac-0668-47a9-9cda-0eddc909d402",
       "properties": {
-        "titleEn": "Please pass along supporting files",
-        "titleFr": "Please pass along supporting files",
+        "titleEn": "Files",
+        "titleFr": "Files",
         "dynamicRow": {
           "rowTitleEn": "Entry",
           "rowTitleFr": "Entrée",
@@ -72,16 +57,18 @@
           "removeButtonTextEn": "Remove",
           "removeButtonTextFr": "Supprimer"
         },
-        "validation": { "required": false },
+        "validation": {
+          "required": false
+        },
         "subElements": [
           {
-            "id": 601,
+            "id": 901,
             "type": "fileInput",
-            "uuid": "b2959693-a23b-4ee9-9633-b599a9aba67e",
+            "uuid": "390409ea-39f5-4113-a56b-411d1e80bc64",
             "properties": {
               "tags": [],
-              "titleEn": "File",
-              "titleFr": "File",
+              "titleEn": "Add a file to send to support",
+              "titleFr": "Add a file to send to support",
               "fileType": [
                 "pdf",
                 "txt",
@@ -95,7 +82,9 @@
                 "csv"
               ],
               "questionId": "",
-              "validation": { "required": false },
+              "validation": {
+                "required": true
+              },
               "descriptionEn": "",
               "descriptionFr": ""
             }
@@ -107,81 +96,175 @@
       }
     },
     {
-      "id": 1,
-      "type": "richText",
-      "properties": {
-        "descriptionEn": "## What is your name?",
-        "descriptionFr": "## Quel est votre nom?"
-      }
-    },
-    {
-      "id": 2,
-      "type": "textField",
-      "properties": {
-        "titleEn": "First name",
-        "titleFr": "Prénom",
-        "validation": { "required": true },
-        "autoComplete": "given-name",
-        "descriptionEn": "",
-        "descriptionFr": "",
-        "placeholderEn": "",
-        "placeholderFr": ""
-      }
-    },
-    {
-      "id": 3,
-      "type": "textField",
-      "properties": {
-        "titleEn": "Middle name",
-        "titleFr": "Deuxième prénom",
-        "validation": { "required": false },
-        "autoComplete": "additional-name",
-        "descriptionEn": "",
-        "descriptionFr": "",
-        "placeholderEn": "",
-        "placeholderFr": ""
-      }
-    },
-    {
-      "id": 4,
-      "type": "textField",
-      "properties": {
-        "titleEn": "Last name",
-        "titleFr": "Nom de famille",
-        "validation": { "required": true },
-        "autoComplete": "family-name",
-        "descriptionEn": "",
-        "descriptionFr": "",
-        "placeholderEn": "",
-        "placeholderFr": ""
-      }
-    },
-    {
-      "id": 5,
+      "id": 8,
       "type": "textArea",
-      "uuid": "ea5aacb4-63da-45ad-af64-ae41ffe62be2",
+      "uuid": "9bc6e665-04bc-4678-b486-f69002a4fa52",
       "properties": {
         "tags": [],
         "titleEn": "Message",
         "titleFr": "Message",
         "questionId": "",
-        "validation": { "required": false },
+        "validation": {
+          "required": false
+        },
         "descriptionEn": "",
         "descriptionFr": "",
         "placeholderEn": "",
         "placeholderFr": ""
       }
+    },
+    {
+      "id": 1,
+      "type": "textField",
+      "uuid": "4a981983-1e22-4935-a438-974b4c5067a5",
+      "properties": {
+        "tags": [],
+        "titleEn": "Your name",
+        "titleFr": "Your name",
+        "questionId": "",
+        "validation": {
+          "required": true
+        },
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": "",
+        "conditionalRules": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "radio",
+      "uuid": "59e86cc9-b05b-487c-b027-a28623e2bbe0",
+      "properties": {
+        "tags": [],
+        "choices": [
+          {
+            "en": "Ask a question",
+            "fr": "Ask a question"
+          },
+          {
+            "en": "Get help setting up or using GC Forms",
+            "fr": "Get help setting up or using GC Forms"
+          },
+          {
+            "en": "Request technical support with an API integration",
+            "fr": "Request technical support with an API integration"
+          },
+          {
+            "en": "Report a problem with a published form",
+            "fr": "Report a problem with a published form"
+          },
+          {
+            "en": "Other ",
+            "fr": "Autre "
+          }
+        ],
+        "titleEn": "Reason for reaching out",
+        "titleFr": "Reason for reaching out",
+        "questionId": "",
+        "validation": {
+          "required": true
+        },
+        "descriptionEn": "",
+        "descriptionFr": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "textField",
+      "properties": {
+        "titleEn": "Other ",
+        "titleFr": "Autre ",
+        "validation": {
+          "required": false
+        },
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": "",
+        "conditionalRules": [
+          {
+            "choiceId": "4.4"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "textField",
+      "uuid": "86ed292d-195b-4b7c-a91c-73a9d6789b78",
+      "properties": {
+        "tags": [],
+        "titleEn": "Your email address",
+        "titleFr": "Your email address",
+        "questionId": "",
+        "validation": {
+          "required": true
+        },
+        "autoComplete": "email",
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": "",
+        "conditionalRules": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "textField",
+      "uuid": "1e285e9c-3c95-4b93-b342-1ea9794047c0",
+      "properties": {
+        "tags": [],
+        "titleEn": "Form ID",
+        "titleFr": "Form ID",
+        "questionId": "",
+        "validation": {
+          "required": false
+        },
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": "",
+        "conditionalRules": [
+          {
+            "choiceId": "4.2"
+          },
+          {
+            "choiceId": "4.3"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "textArea",
+      "uuid": "0c382984-746a-49a4-aaf7-ddb3999081d1",
+      "properties": {
+        "tags": [],
+        "titleEn": "Tell us more",
+        "titleFr": "Tell us more",
+        "questionId": "",
+        "validation": {
+          "required": true
+        },
+        "descriptionEn": "Please do not include any protected or personal information.",
+        "descriptionFr": "Please do not include any protected or personal information.",
+        "placeholderEn": "",
+        "placeholderFr": "",
+        "conditionalRules": []
+      }
     }
   ],
   "confirmation": {
-    "descriptionEn": "Confirmation message",
-    "descriptionFr": "Confirmation message",
+    "descriptionEn": "Thanks",
+    "descriptionFr": "Thanks",
     "referrerUrlEn": "",
     "referrerUrlFr": ""
   },
   "groupsLayout": [
-    "8ec8574f-ad57-4e2a-98a7-a85193f49440",
-    "d2a81032-a889-4ca6-9a49-10f27deb0307"
+    "52ab4ca4-507a-4897-8ce7-7804ca10f84c",
+    "730d1a84-e207-4337-846e-f53a311cd174"
   ],
   "introduction": {
     "descriptionEn": "",
@@ -192,5 +275,5 @@
     "descriptionFr": "Privacy statement"
   },
   "schemaVersion": 2,
-  "lastGeneratedElementId": 7
+  "lastGeneratedElementId": 9
 }
