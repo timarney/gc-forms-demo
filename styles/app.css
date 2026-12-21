@@ -353,6 +353,7 @@
 @source "../app/**/*.{js,ts,jsx,tsx,mdx}";
 @source "../components/**/*.{js,ts,jsx,tsx,mdx}";
 @source "../lib/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../node_modules/@gcforms/form-components/dist/**/*.{js,cjs}";
 
 @utility list-circle {
   list-style-type: circle;

@@ -1,3 +1,5 @@
+import ExampleForm from "./example-form";
+
 export default function Home() {
   return (
     <main
@@ -9,10 +11,11 @@ export default function Home() {
         <h1>Government of Canada form</h1>
         <div className="gc-richText">
           <p>
-            This starter is configured with GC Forms core styles and the
+            This starter is configured with GC Forms form components and the
             Government of Canada Design System.
           </p>
-          <p>Add the form content in this area.</p>
+          <h2>Example form</h2>
+          <ExampleForm />
         </div>
       </div>
     </main>
