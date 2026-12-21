@@ -1,69 +1,41 @@
 "use client";
 
-import { createInstance } from "i18next";
 import {
-  Button,
-  FormElementTypes,
+  FormFlowProvider,
   FormTranslationProvider,
-  formComponentResources,
-  type PublicFormRecord,
 } from "@gcforms/form-components";
-import { FormikGeneratedForm } from "@gcforms/form-components/formik";
+import { Formik } from "formik";
 import { useState } from "react";
-
-const formI18n = createInstance();
-void formI18n.init({
-  defaultNS: "common",
-  fallbackLng: "en",
-  initAsync: false,
-  lng: "en",
-  ns: ["common", "confirmation", "form-closed", "form-builder", "review"],
-  resources: formComponentResources,
-});
-
-const formRecord = {
-  id: "example-form",
-  isPublished: true,
-  securityAttribute: "Unclassified",
-  form: {
-    titleEn: "Example form",
-    titleFr: "Exemple de formulaire",
-    layout: [1],
-    elements: [
-      {
-        id: 1,
-        type: FormElementTypes.textField,
-        properties: {
-          titleEn: "What is your name?",
-          titleFr: "Quel est votre nom ?",
-          validation: { required: true },
-        },
-      },
-    ],
-  },
-} satisfies PublicFormRecord;
+import { formI18n, initialValues, validateForm } from "./form-helpers";
+import { FormPages } from "./form-pages";
+import { formRecord } from "./form-record";
 
 export default function ExampleForm() {
-  const [submittedName, setSubmittedName] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  if (submitted) {
+    return (
+      <p role="status">
+        Example complete. No response was sent to a server.
+      </p>
+    );
+  }
 
   return (
     <FormTranslationProvider i18n={formI18n}>
-      <FormikGeneratedForm
-        formRecord={formRecord}
-        language="en"
-        onSubmit={(values) => setSubmittedName(String(values["1"] ?? ""))}
-        submit={
-          <Button type="submit" theme="primary">
-            Submit
-          </Button>
-        }
-      />
-      {submittedName && (
-        <p role="status">
-          Example submitted for {submittedName}. No response was sent to a
-          server.
-        </p>
-      )}
+      <Formik
+        initialValues={initialValues}
+        validate={(values) => validateForm(values)}
+        validateOnBlur={false}
+        validateOnChange={false}
+        onSubmit={() => setSubmitted(true)}
+      >
+        {({ values }) => (
+          <FormFlowProvider formRecord={formRecord} values={values}>
+            <FormPages />
+          </FormFlowProvider>
+        )}
+      </Formik>
     </FormTranslationProvider>
   );
 }

@@ -8,13 +8,12 @@ export default function Home() {
       tabIndex={-1}
     >
       <div id="page-container">
-        <h1>Government of Canada form</h1>
+        <h1>Get support</h1>
         <div className="gc-richText">
           <p>
-            This starter is configured with GC Forms form components and the
-            Government of Canada Design System.
+            This is an example form. Do not enter personal or protected information;
+            responses are not sent anywhere.
           </p>
-          <h2>Example form</h2>
           <ExampleForm />
         </div>
       </div>
