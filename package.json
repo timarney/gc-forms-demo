@@ -9,15 +9,21 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@gcds-core/components": "^1.9.0",
+    "@gcds-core/components-react": "^1.9.0",
+    "@gcforms/core": "2.2.28",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@gcds-core/tokens": "^1.8.0",
+    "@gcforms/types": "^1.0.46",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cssnano": "^10.2.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
