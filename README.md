@@ -18,13 +18,24 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Example form
 
-The home page renders the [Get support template](templates/get-support-2025-08-10.json)
-from [solid-form](https://github.com/timarney/solid-form/tree/main/src/templates).
+The home page renders [templates/form.json](templates/form.json). Replace that
+file with another GC Forms template and rebuild; no code changes are needed for
+templates supported by the installed component package. Templates are assumed
+to be valid exports from GC Forms.
 GC Forms components provide group navigation and conditional visibility using
 React `Activity` internally;
 `@gcforms/core` validates the current group and the full form on submission.
-Formik is used only as the current form-state adapter. The example runs in
-English and does not send or save responses.
+The component package's React adapter connects those components without Formik.
+The example runs in English and does not send or save responses. The component
+package's core and types dependencies are temporarily overridden to published
+versions in [pnpm-workspace.yaml](pnpm-workspace.yaml).
+
+To reuse the form, copy [app/example-form.tsx](app/example-form.tsx),
+[app/form-pages.tsx](app/form-pages.tsx) and [app/form-helpers.ts](app/form-helpers.ts),
+provide a `PublicFormRecord`,
+and include the GC Forms styles and Tailwind sources in [styles/app.css](styles/app.css).
+
+Run `pnpm test` with Node.js 22.18 or newer to test the form helpers.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

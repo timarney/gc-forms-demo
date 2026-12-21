@@ -1,0 +1,196 @@
+{
+  "groups": {
+    "end": {
+      "name": "End",
+      "titleEn": "Confirmation page",
+      "titleFr": "Page de confirmation",
+      "elements": []
+    },
+    "start": {
+      "name": "Start",
+      "titleEn": "Start page",
+      "titleFr": "Page de départ",
+      "autoFlow": true,
+      "elements": ["1", "2", "3", "4", "5"],
+      "nextAction": "8ec8574f-ad57-4e2a-98a7-a85193f49440"
+    },
+    "review": {
+      "name": "Review",
+      "titleEn": "End (Review page and Confirmation)",
+      "titleFr": "Fin (Page récapitulative et confirmation)",
+      "elements": [],
+      "nextAction": "end"
+    },
+    "8ec8574f-ad57-4e2a-98a7-a85193f49440": {
+      "name": "Supporting files",
+      "titleEn": "Supporting files",
+      "titleFr": "Supporting files",
+      "autoFlow": true,
+      "elements": ["6"],
+      "nextAction": "d2a81032-a889-4ca6-9a49-10f27deb0307"
+    },
+    "d2a81032-a889-4ca6-9a49-10f27deb0307": {
+      "name": "Rating",
+      "titleEn": "How would you rate this form?",
+      "titleFr": "How would you rate this form?",
+      "autoFlow": true,
+      "elements": ["7"],
+      "nextAction": "review"
+    }
+  },
+  "layout": [1, 2, 3, 4, 5, 6, 7],
+  "titleEn": "Support form",
+  "titleFr": "Support form",
+  "elements": [
+    {
+      "id": 7,
+      "type": "starRating",
+      "uuid": "1af8cd09-a395-4928-af62-ffafd3cd1a05",
+      "properties": {
+        "tags": [],
+        "titleEn": "Rating",
+        "titleFr": "Rating",
+        "questionId": "",
+        "validation": { "required": false },
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "numberOfStars": 4
+      }
+    },
+    {
+      "id": 6,
+      "type": "dynamicRow",
+      "uuid": "7572c15a-7104-41fc-88cd-0c73093e4747",
+      "properties": {
+        "titleEn": "Please pass along supporting files",
+        "titleFr": "Please pass along supporting files",
+        "dynamicRow": {
+          "rowTitleEn": "Entry",
+          "rowTitleFr": "Entrée",
+          "addButtonTextEn": "Add",
+          "addButtonTextFr": "Ajouter",
+          "removeButtonTextEn": "Remove",
+          "removeButtonTextFr": "Supprimer"
+        },
+        "validation": { "required": false },
+        "subElements": [
+          {
+            "id": 601,
+            "type": "fileInput",
+            "uuid": "b2959693-a23b-4ee9-9633-b599a9aba67e",
+            "properties": {
+              "tags": [],
+              "titleEn": "File",
+              "titleFr": "File",
+              "fileType": [
+                "pdf",
+                "txt",
+                "doc",
+                "docx",
+                "jpg",
+                "jpeg",
+                "png",
+                "xls",
+                "xlsx",
+                "csv"
+              ],
+              "questionId": "",
+              "validation": { "required": false },
+              "descriptionEn": "",
+              "descriptionFr": ""
+            }
+          }
+        ],
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "maxNumberOfRows": 50
+      }
+    },
+    {
+      "id": 1,
+      "type": "richText",
+      "properties": {
+        "descriptionEn": "## What is your name?",
+        "descriptionFr": "## Quel est votre nom?"
+      }
+    },
+    {
+      "id": 2,
+      "type": "textField",
+      "properties": {
+        "titleEn": "First name",
+        "titleFr": "Prénom",
+        "validation": { "required": true },
+        "autoComplete": "given-name",
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "textField",
+      "properties": {
+        "titleEn": "Middle name",
+        "titleFr": "Deuxième prénom",
+        "validation": { "required": false },
+        "autoComplete": "additional-name",
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "textField",
+      "properties": {
+        "titleEn": "Last name",
+        "titleFr": "Nom de famille",
+        "validation": { "required": true },
+        "autoComplete": "family-name",
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "textArea",
+      "uuid": "ea5aacb4-63da-45ad-af64-ae41ffe62be2",
+      "properties": {
+        "tags": [],
+        "titleEn": "Message",
+        "titleFr": "Message",
+        "questionId": "",
+        "validation": { "required": false },
+        "descriptionEn": "",
+        "descriptionFr": "",
+        "placeholderEn": "",
+        "placeholderFr": ""
+      }
+    }
+  ],
+  "confirmation": {
+    "descriptionEn": "Confirmation message",
+    "descriptionFr": "Confirmation message",
+    "referrerUrlEn": "",
+    "referrerUrlFr": ""
+  },
+  "groupsLayout": [
+    "8ec8574f-ad57-4e2a-98a7-a85193f49440",
+    "d2a81032-a889-4ca6-9a49-10f27deb0307"
+  ],
+  "introduction": {
+    "descriptionEn": "",
+    "descriptionFr": ""
+  },
+  "privacyPolicy": {
+    "descriptionEn": "Privacy statement",
+    "descriptionFr": "Privacy statement"
+  },
+  "schemaVersion": 2,
+  "lastGeneratedElementId": 7
+}

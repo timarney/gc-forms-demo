@@ -1,10 +1,10 @@
-import { validateOnSubmit } from "@gcforms/core";
+import { validateVisibleElements } from "@gcforms/core";
 import {
   formComponentResources,
-  getFormInitialValues,
+  type PublicFormRecord,
+  type Responses,
 } from "@gcforms/form-components";
 import { createInstance } from "i18next";
-import { formRecord } from "./form-record";
 
 export const formI18n = createInstance();
 void formI18n.init({
@@ -25,39 +25,62 @@ void formI18n.init({
           email: "Enter a valid email address.",
           "too-many-characters": "The response is too long.",
           "mismatched-type": "Enter a valid response.",
+          "file-type-invalid": "Choose a supported file type.",
+          "file-size-too-large": "The file is too large.",
+          bytes: "bytes",
+          KB: "KB",
+          MB: "MB",
+          "file-upload": {
+            "file-size-too-large": {
+              message: "{{fileName}} must be smaller than {{maxSizeInMb}} MB.",
+            },
+            mime: { message: "{{fileName}} is not a supported file type." },
+          },
         },
+        starRating: {
+          ...formComponentResources.en.common.starRating,
+          starLabel_one: "{{count}} star",
+          starLabel_other: "{{count}} stars",
+        },
+      },
+      review: {
+        ...formComponentResources.en.review,
+        "input-validation": { bytes: "bytes", KB: "KB", MB: "MB" },
       },
     },
   },
 });
 
-export const initialValues: Record<string, string> = Object.fromEntries(
-  Object.entries(getFormInitialValues(formRecord, "en")).map(([id, value]) => {
-    if (typeof value !== "string") {
-      throw new Error(`Unsupported initial value for field ${id}`);
-    }
-    return [id, value];
-  }),
-);
+function isValidationError(value: unknown): boolean {
+  if (typeof value === "string" || value === null) return true;
+  if (Array.isArray(value)) return value.every(isValidationError);
+  if (value !== null && typeof value === "object") {
+    return Object.values(value).every(isValidationError);
+  }
+  return false;
+}
 
-export function validateForm(
-  values: Record<string, string>,
-  currentGroup = "",
-) {
-  const errors = validateOnSubmit(
+export function getErrorMessages(error: unknown): string[] {
+  if (typeof error === "string") return [error];
+  if (Array.isArray(error)) return error.flatMap(getErrorMessages);
+  if (error !== null && typeof error === "object") {
+    return Object.values(error).flatMap(getErrorMessages);
+  }
+  return [];
+}
+
+export function validateForm(formRecord: PublicFormRecord, values: Responses, currentGroup = "") {
+  const { errors, visibility } = validateVisibleElements(
     { ...values, currentGroup },
     {
-      formRecord,
+      // The core package's bundled types omit a validation type present in @gcforms/types.
+      formRecord: formRecord as Parameters<typeof validateVisibleElements>[1]["formRecord"],
       t: (key, options) => formI18n.t(key, options),
     },
   );
 
-  return Object.fromEntries(
-    Object.entries(errors).map(([id, error]) => {
-      if (typeof error !== "string") {
-        throw new Error(`Unsupported validation error for field ${id}`);
-      }
-      return [id, error];
-    }),
-  );
+  if (!isValidationError(errors)) {
+    throw new Error("GC Forms returned an unsupported validation error");
+  }
+  return { errors, visibleElementIds: visibility };
 }

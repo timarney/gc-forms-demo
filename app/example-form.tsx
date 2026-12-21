@@ -1,17 +1,29 @@
 "use client";
 
 import {
+  FormAdapterProvider,
   FormFlowProvider,
   FormTranslationProvider,
+  getFormInitialValues,
+  type FormValues,
+  type PublicFormRecord,
 } from "@gcforms/form-components";
-import { Formik } from "formik";
+import { useFormAdapter } from "@gcforms/form-components/react";
 import { useState } from "react";
-import { formI18n, initialValues, validateForm } from "./form-helpers";
+import { formI18n } from "./form-helpers";
 import { FormPages } from "./form-pages";
-import { formRecord } from "./form-record";
 
-export default function ExampleForm() {
+export default function ExampleForm({ formRecord }: { formRecord: PublicFormRecord }) {
+  const [session, setSession] = useState({ formRecord, generation: 0 });
+  if (session.formRecord !== formRecord) {
+    setSession({ formRecord, generation: session.generation + 1 });
+  }
+  return <FormSession key={session.generation} formRecord={formRecord} />;
+}
+
+function FormSession({ formRecord }: { formRecord: PublicFormRecord }) {
   const [submitted, setSubmitted] = useState(false);
+  const adapter = useFormAdapter(() => getFormInitialValues(formRecord, "en"));
 
   if (submitted) {
     return (
@@ -23,19 +35,15 @@ export default function ExampleForm() {
 
   return (
     <FormTranslationProvider i18n={formI18n}>
-      <Formik
-        initialValues={initialValues}
-        validate={(values) => validateForm(values)}
-        validateOnBlur={false}
-        validateOnChange={false}
-        onSubmit={() => setSubmitted(true)}
-      >
-        {({ values }) => (
-          <FormFlowProvider formRecord={formRecord} values={values}>
-            <FormPages />
-          </FormFlowProvider>
-        )}
-      </Formik>
+      <FormAdapterProvider useField={adapter.useField}>
+        <FormFlowProvider
+          formRecord={formRecord}
+          // The flow provider accepts rich responses at runtime despite its narrower type.
+          values={adapter.values as FormValues}
+        >
+          <FormPages formRecord={formRecord} adapter={adapter} onSubmit={() => setSubmitted(true)} />
+        </FormFlowProvider>
+      </FormAdapterProvider>
     </FormTranslationProvider>
   );
 }

@@ -1,4 +1,5 @@
 import ExampleForm from "./example-form";
+import { formRecord } from "./form-record";
 
 export default function Home() {
   return (
@@ -8,13 +9,13 @@ export default function Home() {
       tabIndex={-1}
     >
       <div id="page-container">
-        <h1>Get support</h1>
+        <h1>{formRecord.form.titleEn}</h1>
         <div className="gc-richText">
           <p>
             This is an example form. Do not enter personal or protected information;
             responses are not sent anywhere.
           </p>
-          <ExampleForm />
+          <ExampleForm formRecord={formRecord} />
         </div>
       </div>
     </main>

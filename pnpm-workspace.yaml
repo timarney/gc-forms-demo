@@ -1,6 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@gcforms/form-components@0.1.2-canary.0'
 overrides:
   '@gcforms/form-components>@gcforms/core': 3.0.13
   '@gcforms/form-components>@gcforms/types': 1.0.46

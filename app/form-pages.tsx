@@ -7,39 +7,48 @@ import {
   FlowReviewPage,
   NextButtonGroup,
   ReservedGroupIds,
+  formHasReviewPage,
   useFormFlow,
+  type PublicFormRecord,
 } from "@gcforms/form-components";
-import {
-  FormikFormAdapterProvider,
-  useFormikContext,
-} from "@gcforms/form-components/formik";
 import type { FormEvent, KeyboardEvent } from "react";
-import { formI18n, validateForm } from "./form-helpers";
-import { formRecord } from "./form-record";
+import type { useFormAdapter } from "@gcforms/form-components/react";
+import { formI18n, getErrorMessages, validateForm } from "./form-helpers";
 
 function focusErrors() {
   requestAnimationFrame(() => document.getElementById("form-errors")?.focus());
 }
 
-export function FormPages() {
-  const { currentGroup, getGroupTitle, groups, handleNextAction, setGroup } =
-    useFormFlow();
-  const { values, errors, handleSubmit, setErrors } =
-    useFormikContext<Record<string, string>>();
+export function FormPages({
+  formRecord,
+  adapter,
+  onSubmit,
+}: {
+  formRecord: PublicFormRecord;
+  adapter: ReturnType<typeof useFormAdapter>;
+  onSubmit: () => void;
+}) {
+  const {
+    currentGroup, getGroupTitle, groups, handleNextAction, hasNextAction, setGroup, visibleElementIds,
+  } = useFormFlow();
+  const { values, errors } = adapter;
   const currentErrors = formRecord.form.elements.filter(
     (element) =>
-      currentGroup &&
-      groups[currentGroup]?.elements.includes(String(element.id)) &&
-      errors[element.id],
+      getErrorMessages(errors[element.id]).length > 0 &&
+      (currentGroup === ReservedGroupIds.REVIEW || !visibleElementIds || visibleElementIds.has(String(element.id))) &&
+      (!Object.keys(groups).length ||
+        currentGroup === ReservedGroupIds.REVIEW ||
+        (currentGroup && groups[currentGroup]?.elements.includes(String(element.id)))),
   );
 
   function validateCurrentGroup() {
     if (!currentGroup) {
       throw new Error("Cannot validate without a current form group");
     }
-    const groupErrors = validateForm(values, currentGroup);
-    setErrors(groupErrors);
-    return groupErrors;
+    const validation = validateForm(formRecord, values, currentGroup);
+    return adapter.validate(validation.errors, (name) =>
+      validation.visibleElementIds.has(name.split(".")[0]),
+    );
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLFormElement>) {
@@ -55,8 +64,27 @@ export function FormPages() {
   }
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
-    if (currentGroup === ReservedGroupIds.REVIEW) {
-      handleSubmit(event);
+    if (
+      !currentGroup ||
+      currentGroup === ReservedGroupIds.REVIEW ||
+      currentGroup === ReservedGroupIds.END ||
+      !hasNextAction(currentGroup) ||
+      !formHasReviewPage(formRecord)
+    ) {
+      event.preventDefault();
+      const validation = validateForm(formRecord, values);
+      const allErrors = adapter.validate(validation.errors, (name) =>
+        validation.visibleElementIds.has(name.split(".")[0]),
+      );
+      if (Object.keys(allErrors).length > 0) {
+        const firstGroup = Object.entries(groups).find(([, group]) =>
+          group.elements.some((id) => allErrors[id]),
+        );
+        if (firstGroup) setGroup(firstGroup[0]);
+        focusErrors();
+      } else {
+        onSubmit();
+      }
       return;
     }
     event.preventDefault();
@@ -70,50 +98,50 @@ export function FormPages() {
   }
 
   return (
-    <FormikFormAdapterProvider>
-      <form noValidate onKeyDown={handleKeyDown} onSubmit={handleFormSubmit}>
-        {currentGroup === ReservedGroupIds.REVIEW ? (
-          <FlowReviewPage
-            language="en"
-            onEdit={setGroup}
-            startSectionTitle={formI18n.t("logic.start", { ns: "common" })}
-          />
-        ) : (
-          <>
-            <h2 tabIndex={-1}>{getGroupTitle(currentGroup, "en")}</h2>
-            {currentErrors.length > 0 && (
-              <div role="alert" tabIndex={-1} id="form-errors">
-                <h3>There is a problem</h3>
-                <ul>
-                  {currentErrors.map((element) => (
-                    <li key={element.id}>
-                      <a
-                        href={`#${element.id}${element.type === "radio" ? ".0" : ""}`}
-                      >
-                        {element.properties.titleEn}:{" "}
-                        {String(errors[element.id])}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <FlowFormRenderer formRecord={formRecord} language="en" />
-          </>
-        )}
-        <BackButtonGroup language="en" />
-        <NextButtonGroup
+    <form noValidate onKeyDown={handleKeyDown} onSubmit={handleFormSubmit}>
+      {currentErrors.length > 0 && (
+        <div role="alert" tabIndex={-1} id="form-errors">
+          <h3>There is a problem</h3>
+          <ul>
+            {currentErrors.map((element) => (
+              <li key={element.id}>
+                <a
+                  href={`#${element.id}${element.type === "radio" || element.type === "starRating" ? ".0" : ""}`}
+                >
+                  {element.properties.titleEn}:{" "}
+                  {getErrorMessages(errors[element.id]).join("; ")}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {currentGroup === ReservedGroupIds.REVIEW ? (
+        <FlowReviewPage
           language="en"
-          validate={validateCurrentGroup}
-          onValidationError={focusErrors}
-          fallback={
-            // Remount the button so advancing to review cannot submit the form.
-            <Button key="submit" type="submit" theme="primary">
-              Submit
-            </Button>
-          }
+          onEdit={setGroup}
+          startSectionTitle={formI18n.t("logic.start", { ns: "common" })}
         />
-      </form>
-    </FormikFormAdapterProvider>
+      ) : (
+        <>
+          {getGroupTitle(currentGroup, "en") && (
+            <h2 tabIndex={-1}>{getGroupTitle(currentGroup, "en")}</h2>
+          )}
+          <FlowFormRenderer formRecord={formRecord} language="en" />
+        </>
+      )}
+      <BackButtonGroup language="en" />
+      <NextButtonGroup
+        language="en"
+        validate={validateCurrentGroup}
+        onValidationError={focusErrors}
+        fallback={
+          // Remount the button so advancing to review cannot submit the form.
+          <Button key="submit" type="submit" theme="primary">
+            Submit
+          </Button>
+        }
+      />
+    </form>
   );
 }
