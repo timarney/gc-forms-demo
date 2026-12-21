@@ -246,7 +246,8 @@
         "titleFr": "Tell us more",
         "questionId": "",
         "validation": {
-          "required": true
+          "required": true,
+          "maxLength": 50
         },
         "descriptionEn": "Please do not include any protected or personal information.",
         "descriptionFr": "Please do not include any protected or personal information.",

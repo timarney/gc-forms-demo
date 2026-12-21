@@ -19,6 +19,20 @@ void formI18n.init({
       ...formComponentResources.en,
       common: {
         ...formComponentResources.en.common,
+        formElements: {
+          characterCount: {
+            remaining_one: "{{count}} character remaining",
+            remaining_other: "{{count}} characters remaining",
+            exceeded_one: "{{count}} character over the limit",
+            exceeded_other: "{{count}} characters over the limit",
+          },
+          wordCount: {
+            remaining_one: "{{count}} word remaining",
+            remaining_other: "{{count}} words remaining",
+            exceeded_one: "{{count}} word over the limit",
+            exceeded_other: "{{count}} words over the limit",
+          },
+        },
         "input-validation": {
           ...formComponentResources.en.common["input-validation"],
           heading: "Please correct the errors on the page",
@@ -47,6 +61,26 @@ void formI18n.init({
       review: {
         ...formComponentResources.en.review,
         "input-validation": { bytes: "bytes", KB: "KB", MB: "MB" },
+      },
+    },
+    fr: {
+      ...formComponentResources.fr,
+      common: {
+        ...formComponentResources.fr.common,
+        formElements: {
+          characterCount: {
+            remaining_one: "{{count}} caractère restant",
+            remaining_other: "{{count}} caractères restants",
+            exceeded_one: "{{count}} caractère au-dessus de la limite",
+            exceeded_other: "{{count}} caractères au-dessus de la limite",
+          },
+          wordCount: {
+            remaining_one: "{{count}} mot restant",
+            remaining_other: "{{count}} mots restants",
+            exceeded_one: "{{count}} mot au-dessus de la limite",
+            exceeded_other: "{{count}} mots au-dessus de la limite",
+          },
+        },
       },
     },
   },
