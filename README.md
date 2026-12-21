@@ -26,8 +26,10 @@ GC Forms components provide group navigation and conditional visibility using
 React `Activity` internally;
 `@gcforms/core` validates the current group and the full form on submission.
 The component package's React adapter connects those components without Formik.
-The example runs in English and does not send or save responses. The component
-package's core and types dependencies are temporarily overridden to published
+The example runs in English and displays submitted values as formatted JSON
+without sending or saving responses. Uploaded file content is an `ArrayBuffer`,
+which `JSON.stringify` displays as `{}`. The component package's core and types
+dependencies are temporarily overridden to published
 versions in [pnpm-workspace.yaml](pnpm-workspace.yaml).
 
 To reuse the form, copy [app/example-form.tsx](app/example-form.tsx),

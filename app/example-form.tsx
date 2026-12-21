@@ -27,9 +27,15 @@ function FormSession({ formRecord }: { formRecord: PublicFormRecord }) {
 
   if (submitted) {
     return (
-      <p role="status">
-        Example complete. No response was sent to a server.
-      </p>
+      <>
+        <p role="status">
+          Example complete. No response was sent to a server.
+        </p>
+        <h2>Submitted response (JSON)</h2>
+        <pre className="overflow-x-auto">
+          <code>{JSON.stringify(adapter.values, null, 2)}</code>
+        </pre>
+      </>
     );
   }
 
